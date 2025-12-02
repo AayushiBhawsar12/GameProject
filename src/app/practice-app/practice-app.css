@@ -1,0 +1,31 @@
+.head
+{
+    background-color: black;
+    color:white;
+    text-align: center;
+}
+.leftClass
+{
+    text-align: center;
+    margin-top: 40px;
+}
+.button1
+{
+    margin: 2px;
+    height: 100px;
+    width: 100px;
+    border-radius: 50%;
+    color: white;
+}
+
+.button1:hover{
+    border: 1px solid rgb(187, 183, 183);
+}
+.heading
+{
+    text-align: center;
+    width: 30px;
+    height: 40px;
+    background-color: blueviolet;
+    
+}

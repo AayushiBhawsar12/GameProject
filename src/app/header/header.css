@@ -1,0 +1,101 @@
+
+    html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .main-container {
+        height: 80px;        /* ye 50% height dega */
+        border: 1px solid black;
+        border-radius: 4px;
+        background-color: #03034e;
+    }
+
+    .item-flex {
+        margin: 0 10px;
+    }
+   .logo
+   {
+    background-color: rgb(255, 255, 255);
+    width: 112px;
+    border-radius: 3px;
+    padding-top: 10px;
+    padding-left: 13px;
+    margin-top: 4%;
+    margin-left: 10%;
+   }
+
+     .icon-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-left: 25px;
+        cursor: pointer;
+    }
+
+    .icon-circle {
+        width: 30px;
+        height: 30px;
+        border-radius: 10%;
+        background: #ffffff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 15px;
+        color: #030c3b;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        transition: 0.3s;
+    }
+
+    .icon-circle:hover {
+        background: #3a57e8;
+        color: white;
+        transform: scale(1.08);
+    }
+
+    .icon-label {
+        margin-top: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #fdfafa;
+    }
+
+     .search-container {
+        width: 200px;
+        display: flex;
+        align-items: center;
+        padding: 10px;
+    }
+
+    .search-box {
+        width: 45vh;
+        padding: 12px 45px;
+        border-radius: 30px;
+        border: 1px solid #ccc;
+        font-size: 13px;
+        outline: none;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        transition: 0.3s;
+        margin-top: 2%;
+        margin-left: 50%;
+       
+    }
+
+    .search-box:focus {
+        border-color: #3a57e8;
+        box-shadow: 0 4px 12px rgba(58, 87, 232, 0.3);
+    }
+
+    .search-icon {
+        position: relative;
+    }
+
+    .search-icon i {
+        position: absolute;
+        
+        margin-left: 53%;
+        top: 19px;
+        font-size: 18px;
+        color: gray;
+    }

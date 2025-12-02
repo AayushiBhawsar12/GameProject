@@ -1,0 +1,96 @@
+<app-header></app-header>
+
+<div class="mainContainer">
+  <div class="container">
+
+    <!-- LOADING SCREEN -->
+    <div *ngIf="isLoading" class="loader-box">
+      <div class="liquid-loader">
+        <div class="loading-text">
+            Loading<span class="dot">.</span><span class="dot">.</span><span class="dot">.</span>
+        </div>
+        <div class="loader-track">
+            <div class="liquid-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div *ngIf="!isLoading" class="content-box">
+
+      <!-- FORM SCREEN -->
+      <div *ngIf="!gameStarted" class="NameContainer">
+
+        <div class="leftBox">
+            <h2 class="title">Enter Player Names </h2>
+
+            <div class="inputGroup">
+                <label class="label"><i class="fas fa-user icon"></i> Player 1</label>
+                <input type="text" (input)="InputHandler1($event)" placeholder="Enter Player 1 Name" />
+            </div>
+
+            <div class="inputGroup">
+                <label class="label"><i class="fas fa-user icon"></i> Player 2</label>
+                <input type="text" (input)="InputHandler2($event)" placeholder="Enter Player 2 Name" />
+            </div>
+
+            <button class="startBtn" (click)="StartGame()">Start Game</button>
+        </div>
+
+        <div class="rightBox">
+            <img src="memorygameboy1.png" width="60%">
+        </div>
+
+      </div>
+
+      <!-- GAME SCREEN -->
+      <div *ngIf="gameStarted" class="NameContainer">
+
+        <!-- LEFT SIDE PLAYER INFO -->
+        <div class="playerPanel">
+
+          <h2 class="vsTitle">Players</h2>
+
+          <div class="playerBox" [class.active]="currentPlayer === 1">
+              <h3>{{player1}}</h3>
+              <p>Score: {{score1}}</p>
+          </div>
+
+          <div class="playerBox" [class.active]="currentPlayer === 2">
+              <h3>{{player2}}</h3>
+              <p>Score: {{score2}}</p>
+          </div>
+
+        </div>
+
+        <!-- RIGHT SIDE GAME GRID -->
+        <div class="memoryGameGrid">
+
+          <div 
+            class="card"
+            *ngFor="let card of cards"
+            [class.flipped]="card.flipped || card.matched"
+            (click)="flipCard(card)"
+          >
+            <div class="card-inner">
+
+              <div class="card-front">
+                <img src="card.JPG"  width="10%"/>
+              </div>
+
+              <div class="card-back">
+                <i [class]="card.icon"></i>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>

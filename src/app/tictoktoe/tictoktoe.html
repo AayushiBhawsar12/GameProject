@@ -1,0 +1,94 @@
+<app-header></app-header>
+
+<div class="mainContainer">
+  <div class="container">
+
+    <!-- LOADING SCREEN -->
+    <div *ngIf="isLoading" class="loader-box">
+      <div class="liquid-loader">
+        <div class="loading-text">
+            Loading<span class="dot">.</span><span class="dot">.</span><span class="dot">.</span>
+        </div>
+        <div class="loader-track">
+            <div class="liquid-fill"></div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+    <div *ngIf="!isLoading" class="content-box">
+
+      <!-- FORM SCREEN -->
+      <div *ngIf="!gameStarted" class="NameContainer">
+
+        <div class="leftBox">
+          <h2 class="title">Enter Player Names</h2>
+
+          <div class="inputGroup">
+            <label class="label"><i class="fas fa-user icon"></i> Player 1</label>
+            <input type="text" (input)="InputHandler1($event)" placeholder="Enter Player 1 Name" />
+          </div>
+
+          <div class="inputGroup">
+            <label class="label"><i class="fas fa-user icon"></i> Player 2</label>
+            <input type="text" (input)="InputHandler2($event)" placeholder="Enter Player 2 Name" />
+          </div>
+
+          <button class="startBtn" (click)="StartGame()">Start Game</button>
+        </div>
+
+        <div class="rightBox">
+          <img src="subwayboy1.png" width="60%">
+        </div>
+
+      </div>
+
+
+      <!-- GAME SCREEN -->
+      <div *ngIf="gameStarted" class="NameContainer">
+
+        <!-- LEFT : TIC TAC TOE BOARD -->
+        <div class="TicTactoi">
+
+          <div class="status">{{ statusMessage }}</div>
+
+          <div class="board">
+            <div 
+              class="cell"
+              *ngFor="let cell of board; let i = index"
+              (click)="makeMove(i)"
+              [innerHTML]="cell"
+              [style.background]="boxColor[i]"
+            >
+            </div>
+          </div>
+
+         
+        </div>
+
+
+        <!-- RIGHT : PLAYER NAMES -->
+        <div class="PlayerNames">
+          
+              <h1 style="background-color: rgb(2, 2, 63); border-radius:2px ; color:white"><i class="fa-solid fa-gamepad" style="color: white;"></i> Game Started</h1>
+           <div class="nameShowDiv">
+              <h2  [ngClass]="{ activePlayer: currentPlayer === 'X' }"  >
+                Player 1: {{ player1 }} <span class="p1icon"></span></h2>
+              <h2   [ngClass]="{ activePlayer: currentPlayer === 'O' }">
+                Player 2: {{ player2 }} <span class="p2icon"></span></h2>
+           </div>
+             
+         <button class="resetBtn" (click)="resetGame()">Restart</button>
+
+       </div>
+          
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<app-footer></app-footer>

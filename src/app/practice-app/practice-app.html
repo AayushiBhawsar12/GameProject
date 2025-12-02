@@ -1,0 +1,52 @@
+<div class="head">
+  Welcome
+</div>
+
+<div class="container">
+  <div class="leftClass">
+    <div>
+      <label>Username</label>
+      <input type="text" class="Name"  placeholder="Enter Username"  (input)="handleUser($event)"/>
+    </div>
+<div>
+  <button (click)="handleCallButton()"></button>
+  <input type="text" value={{displayName}} disabled />
+</div>
+   
+
+    <div>
+      <button (click)="handleButton(10 , 40 )">Click Me</button>
+    </div>
+  </div>
+
+  <div class="rightClass">
+    <img src="assets/images/map.jpg" alt="Salesforce Image" />
+  </div>
+</div>
+
+<div style="display: flex;">
+  <div>
+    <div class="">
+        <h1>{{counter}}</h1>
+    </div>
+
+    <div>
+        <button style="background-color: blue;" class="button1" (click)="decrementButton()">Decrement</button>
+        <button style="background-color:brown;" class="button1" (click)="resetButton()">Reset</button>
+        <button style="background-color:rgb(3, 51, 22);"class="button1" (click)="incrementButton()">Increment</button> 
+    </div>
+  
+</div>
+
+<button class="button" (mouseenter) = "handleEvent($event )">Welcome</button>
+
+<input type="text" (input)="handleInput($event)" name="user"/>
+@if(toggle)
+{
+  <div class="div" style="background-color: black; width:200px;height:240px ; color:white">
+  <h1>hello to All</h1>
+
+</div>
+}
+
+<button class="buttondiv"(click)="buttonEvent()" style="width: 70px; height:20px; border-radius:5px ;background-color: blue; color : white" >toggle button</button> 

@@ -1,0 +1,16 @@
+.footer-container
+{
+    border-radius: 5px;
+    border-color: solid black 1%;
+    background-color: rgb(8, 7, 87);
+    height: 16vh;
+    color: white;
+    margin-top: 1%;
+
+}
+
+.image
+{
+    margin-left: 34%;
+   
+}
